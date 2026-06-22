@@ -1,0 +1,77 @@
+calG_all:
+  value: 1.0
+cal_SATp3_f090_ML:
+  value: 1.0
+cal_SATp3_f150_ML:
+  value: 1.0
+cal_wmap_f023_unfiltered:
+  value: 1.0
+cal_wmap_f033_unfiltered:
+  value: 1.0
+cal_planck_f030_unfiltered:
+  value: 1.0
+cal_planck_f100_unfiltered:
+  value: 1.0
+cal_planck_f143_unfiltered:
+  value: 1.0
+cal_planck_f217_unfiltered:
+  value: 1.0
+cal_planck_f353_unfiltered:
+  value: 1.0
+
+calE_SATp3_f090_ML:
+  value: 1.0
+calE_SATp3_f150_ML:
+  value: 1.0
+calE_wmap_f023_unfiltered:
+  value: 1.0
+calE_wmap_f033_unfiltered:
+  value: 1.0
+calE_planck_f030_unfiltered:
+  value: 1.0
+calE_planck_f100_unfiltered:
+  value: 1.0
+calE_planck_f143_unfiltered:
+  value: 1.0
+calE_planck_f217_unfiltered:
+  value: 1.0
+calE_planck_f353_unfiltered:
+  value: 1.0
+
+alpha_SATp3_f090_ML:
+  value: 0.0
+alpha_SATp3_f150_ML:
+  value: 0.0
+alpha_wmap_f023_unfiltered:
+  value: 0.0
+alpha_wmap_f033_unfiltered:
+  value: 0.0
+alpha_planck_f030_unfiltered:
+  value: 0.0
+alpha_planck_f100_unfiltered:
+  value: 0.0
+alpha_planck_f143_unfiltered:
+  value: 0.0
+alpha_planck_f217_unfiltered:
+  value: 0.0
+alpha_planck_f353_unfiltered:
+  value: 0.0
+
+bandint_shift_SATp3_f090_ML:
+  value: 0.0
+bandint_shift_SATp3_f150_ML:
+  value: 0.0
+bandint_shift_wmap_f023_unfiltered:
+  value: 0.0
+bandint_shift_wmap_f033_unfiltered:
+  value: 0.0
+bandint_shift_planck_f030_unfiltered:
+  value: 0.0
+bandint_shift_planck_f100_unfiltered:
+  value: 0.0
+bandint_shift_planck_f143_unfiltered:
+  value: 0.0
+bandint_shift_planck_f217_unfiltered:
+  value: 0.0
+bandint_shift_planck_f353_unfiltered:
+  value: 0.0

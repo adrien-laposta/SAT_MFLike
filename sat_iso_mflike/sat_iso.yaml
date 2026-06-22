@@ -1,0 +1,80 @@
+# A cobaya likelihood for ACT DR6 data
+# see https://github.com/simonsobs/LAT_MFLike/blob/master/mflike/MFLike.yaml
+# for more details regarding section
+
+data_folder: /home/laposta/Documents/development/projects/codex_BBpower/BBPower/scripts
+
+input_file: SAT_sacc_test.fits
+cov_Bbl_file: SAT_sacc_test.fits
+
+requested_cls: ["bb"]
+
+# Specify default set of spectra and scale cuts
+# to be used
+defaults:
+  symmetrize: false
+  polarizations: [BB]
+  polarizations_auto: &polarizations_auto [BB]
+  lmax: &lmax 300
+  scales:
+    BB: [30, *lmax]
+
+data:
+  experiments:
+    - SATp3_f090_ML
+    - SATp3_f150_ML
+    - wmap_f023_unfiltered
+    - wmap_f033_unfiltered
+    - planck_f030_unfiltered
+    - planck_f100_unfiltered
+    - planck_f143_unfiltered
+    - planck_f217_unfiltered
+    - planck_f353_unfiltered
+  spectra:
+    - experiments: [SATp3_f090_ML, SATp3_f090_ML]
+    - experiments: [SATp3_f090_ML, SATp3_f150_ML]
+    - experiments: [SATp3_f090_ML, wmap_f023_unfiltered]
+    - experiments: [SATp3_f090_ML, wmap_f033_unfiltered]
+    - experiments: [SATp3_f090_ML, planck_f030_unfiltered]
+    - experiments: [SATp3_f090_ML, planck_f100_unfiltered]
+    - experiments: [SATp3_f090_ML, planck_f143_unfiltered]
+    - experiments: [SATp3_f090_ML, planck_f217_unfiltered]
+    - experiments: [SATp3_f090_ML, planck_f353_unfiltered]
+    - experiments: [SATp3_f150_ML, SATp3_f150_ML]
+    - experiments: [SATp3_f150_ML, wmap_f023_unfiltered]
+    - experiments: [SATp3_f150_ML, wmap_f033_unfiltered]
+    - experiments: [SATp3_f150_ML, planck_f030_unfiltered]
+    - experiments: [SATp3_f150_ML, planck_f100_unfiltered]
+    - experiments: [SATp3_f150_ML, planck_f143_unfiltered]
+    - experiments: [SATp3_f150_ML, planck_f217_unfiltered]
+    - experiments: [SATp3_f150_ML, planck_f353_unfiltered]
+    - experiments: [wmap_f023_unfiltered, wmap_f023_unfiltered]
+    - experiments: [wmap_f023_unfiltered, wmap_f033_unfiltered]
+    - experiments: [wmap_f023_unfiltered, planck_f030_unfiltered]
+    - experiments: [wmap_f023_unfiltered, planck_f100_unfiltered]
+    - experiments: [wmap_f023_unfiltered, planck_f143_unfiltered]
+    - experiments: [wmap_f023_unfiltered, planck_f217_unfiltered]
+    - experiments: [wmap_f023_unfiltered, planck_f353_unfiltered]
+    - experiments: [wmap_f033_unfiltered, wmap_f033_unfiltered]
+    - experiments: [wmap_f033_unfiltered, planck_f030_unfiltered]
+    - experiments: [wmap_f033_unfiltered, planck_f100_unfiltered]
+    - experiments: [wmap_f033_unfiltered, planck_f143_unfiltered]
+    - experiments: [wmap_f033_unfiltered, planck_f217_unfiltered]
+    - experiments: [wmap_f033_unfiltered, planck_f353_unfiltered]
+    - experiments: [planck_f030_unfiltered, planck_f030_unfiltered]
+    - experiments: [planck_f030_unfiltered, planck_f100_unfiltered]
+    - experiments: [planck_f030_unfiltered, planck_f143_unfiltered]
+    - experiments: [planck_f030_unfiltered, planck_f217_unfiltered]
+    - experiments: [planck_f030_unfiltered, planck_f353_unfiltered]
+    - experiments: [planck_f100_unfiltered, planck_f100_unfiltered]
+    - experiments: [planck_f100_unfiltered, planck_f143_unfiltered]
+    - experiments: [planck_f100_unfiltered, planck_f217_unfiltered]
+    - experiments: [planck_f100_unfiltered, planck_f353_unfiltered]
+    - experiments: [planck_f143_unfiltered, planck_f143_unfiltered]
+    - experiments: [planck_f143_unfiltered, planck_f217_unfiltered]
+    - experiments: [planck_f143_unfiltered, planck_f353_unfiltered]
+    - experiments: [planck_f217_unfiltered, planck_f217_unfiltered]
+    - experiments: [planck_f217_unfiltered, planck_f353_unfiltered]
+    - experiments: [planck_f353_unfiltered, planck_f353_unfiltered]
+
+params: !defaults [params_systematics]

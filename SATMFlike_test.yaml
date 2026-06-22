@@ -1,0 +1,205 @@
+# A simple cobaya likelihood for SO
+
+debug: False
+
+likelihood:
+  sat_iso_mflike.SATISOMFLike:
+    data_folder: /home/laposta/Documents/development/projects/codex_BBpower/BBPower/scripts
+    input_file: SAT_sacc_test.fits
+    cov_Bbl_file: SAT_sacc_test.fits
+    requested_cls: ["bb"]
+    lmax_theory: 1000
+    defaults:
+      polarizations: [BB]
+      scales:
+        BB: [30, 300]
+    data:
+      experiments:
+        - SATp3_f090_ML
+        - SATp3_f150_ML
+        - wmap_f023_unfiltered
+        - wmap_f033_unfiltered
+        - planck_f030_unfiltered
+        - planck_f100_unfiltered
+        - planck_f143_unfiltered
+        - planck_f217_unfiltered
+        - planck_f353_unfiltered
+      spectra:
+        # - experiments: [SATp3_f090_ML, SATp3_f090_ML]
+        # - experiments: [SATp3_f090_ML, SATp3_f150_ML]
+        - experiments: [SATp3_f090_ML, wmap_f023_unfiltered]
+        - experiments: [SATp3_f090_ML, wmap_f033_unfiltered]
+        - experiments: [SATp3_f090_ML, planck_f030_unfiltered]
+        - experiments: [SATp3_f090_ML, planck_f100_unfiltered]
+        - experiments: [SATp3_f090_ML, planck_f143_unfiltered]
+        - experiments: [SATp3_f090_ML, planck_f217_unfiltered]
+        - experiments: [SATp3_f090_ML, planck_f353_unfiltered]
+        # - experiments: [SATp3_f150_ML, SATp3_f150_ML]
+        - experiments: [SATp3_f150_ML, wmap_f023_unfiltered]
+        - experiments: [SATp3_f150_ML, wmap_f033_unfiltered]
+        - experiments: [SATp3_f150_ML, planck_f030_unfiltered]
+        - experiments: [SATp3_f150_ML, planck_f100_unfiltered]
+        - experiments: [SATp3_f150_ML, planck_f143_unfiltered]
+        - experiments: [SATp3_f150_ML, planck_f217_unfiltered]
+        - experiments: [SATp3_f150_ML, planck_f353_unfiltered]
+        - experiments: [wmap_f023_unfiltered, wmap_f023_unfiltered]
+        - experiments: [wmap_f023_unfiltered, wmap_f033_unfiltered]
+        - experiments: [wmap_f023_unfiltered, planck_f030_unfiltered]
+        - experiments: [wmap_f023_unfiltered, planck_f100_unfiltered]
+        - experiments: [wmap_f023_unfiltered, planck_f143_unfiltered]
+        - experiments: [wmap_f023_unfiltered, planck_f217_unfiltered]
+        - experiments: [wmap_f023_unfiltered, planck_f353_unfiltered]
+        - experiments: [wmap_f033_unfiltered, wmap_f033_unfiltered]
+        - experiments: [wmap_f033_unfiltered, planck_f030_unfiltered]
+        - experiments: [wmap_f033_unfiltered, planck_f100_unfiltered]
+        - experiments: [wmap_f033_unfiltered, planck_f143_unfiltered]
+        - experiments: [wmap_f033_unfiltered, planck_f217_unfiltered]
+        - experiments: [wmap_f033_unfiltered, planck_f353_unfiltered]
+        - experiments: [planck_f030_unfiltered, planck_f030_unfiltered]
+        - experiments: [planck_f030_unfiltered, planck_f100_unfiltered]
+        - experiments: [planck_f030_unfiltered, planck_f143_unfiltered]
+        - experiments: [planck_f030_unfiltered, planck_f217_unfiltered]
+        - experiments: [planck_f030_unfiltered, planck_f353_unfiltered]
+        - experiments: [planck_f100_unfiltered, planck_f100_unfiltered]
+        - experiments: [planck_f100_unfiltered, planck_f143_unfiltered]
+        - experiments: [planck_f100_unfiltered, planck_f217_unfiltered]
+        - experiments: [planck_f100_unfiltered, planck_f353_unfiltered]
+        - experiments: [planck_f143_unfiltered, planck_f143_unfiltered]
+        - experiments: [planck_f143_unfiltered, planck_f217_unfiltered]
+        - experiments: [planck_f143_unfiltered, planck_f353_unfiltered]
+        - experiments: [planck_f217_unfiltered, planck_f217_unfiltered]
+        - experiments: [planck_f217_unfiltered, planck_f353_unfiltered]
+        - experiments: [planck_f353_unfiltered, planck_f353_unfiltered]
+
+theory:
+  camb:
+    extra_args:
+      lens_potential_accuracy: 1
+  mflike.BandpowerForeground:
+    normalisation:
+      nu_0: 145.0
+      ell_0: 80.0
+      T_CMB: 2.725
+
+    components:
+      bb:
+        # - radio
+        - dust
+        - sync
+    requested_cls: ["bb"]
+    experiments:
+      - SATp3_f090_ML
+      - SATp3_f150_ML
+      - wmap_f023_unfiltered
+      - wmap_f033_unfiltered
+      - planck_f030_unfiltered
+      - planck_f100_unfiltered
+      - planck_f143_unfiltered
+      - planck_f217_unfiltered
+      - planck_f353_unfiltered
+    bandint_freqs: [90.0, 150.0, 23.0, 33.0, 30.0, 100.0, 143.0, 217.0, 353.0]
+    top_hat_band:
+    beam_profile:
+
+params:
+  cosmomc_theta: 0.0104073
+    # prior: {min: 0.010, max: 0.011}
+    # ref: 0.0104
+    # proposal: 0.00005
+    # latex: \theta_{\rm MC}
+  As: 2.1e-9
+    # prior: {min: 1.5e-9, max: 3.5e-9}
+    # ref: 2.1e-9
+    # proposal: 1.0e-10
+    # latex: A_{\rm s}
+  ombh2: 0.0225
+    # prior: {min: 0.020, max: 0.025}
+    # ref: 0.0224
+    # proposal: 0.0001
+    # latex: \Omega_{\rm b} h^2
+  omch2: 0.1193
+    # prior: {min: 0.10, max: 0.14}
+    # ref: 0.12
+    # proposal: 0.001
+    # latex: \Omega_{\rm c} h^2
+  ns: 0.9709
+    # prior: {min: 0.90, max: 1.05}
+    # ref: 0.965
+    # proposal: 0.005
+    # latex: n_{\rm s}
+  tau: 0.0603
+    # prior: {min: 0.03, max: 0.09}
+    # ref: 0.055
+    # proposal: 0.005
+    # latex: \tau
+  r:
+    prior: {min: -1.0, max: 1.0}
+    ref: 0.0
+    proposal: 0.01
+    latex: r
+
+  a_psbb: 0.
+  #   # prior: {min: 0.0, max: 2.0}
+  #   # ref: 0.1
+  #   # proposal: 0.02
+  #   # latex: a_{\rm ps}^{BB}
+
+  a_gbb:
+    prior: {min: 0.0, max: 40.0}
+    ref: 20.0
+    # ref: 0.
+    proposal: 0.1
+    latex: a_{\rm dust}^{BB}
+  a_sbb:
+    prior: {min: 0.0, max: 20.0}
+    ref: 0.1
+    # ref: 0.
+    proposal: 0.1
+    latex: a_{\rm sync}^{BB}
+  beta_sync:
+    prior:
+      dist: norm
+      loc: -3.0
+      scale: 0.5
+    ref: -3.0
+    proposal: 0.05
+    latex: \beta_{\rm s}
+  Alens:
+    prior: {min: 0., max: 3.0}
+    ref: 1.0
+    proposal: 0.1
+    latex: A_{\rm lens}
+  beta_d:
+    prior:
+      dist: norm
+      loc: 1.5
+      scale: 1.0
+    ref: 1.5
+    proposal: 0.1
+    latex: \beta_{\rm d}
+  alpha_sB:
+    prior:
+      min: -2.0
+      max: 3.
+    ref: -0.4
+    proposal: 0.1
+    latex: \alpha_{\rm s}^{BB}
+  alpha_dB:
+    prior:
+      min: -2.0
+      max: 3.0
+    ref: -0.42
+    proposal: 0.1
+    latex: \alpha_{\rm d}^{BB}
+  T_effd:
+    value: 19.6
+  beta_s:
+    value: -2.0
+
+sampler:
+  # evaluate: null
+  mcmc:
+    Rminus1_stop: 0.01
+
+output: /home/laposta/Documents/development/projects/codex_BBpower/BBPower/scripts/chains/sat_mflike_test
+stop_at_error: True

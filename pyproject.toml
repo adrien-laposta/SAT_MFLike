@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools", "setuptools_scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sat_iso_mflike"
+dynamic = ["version"]
+description = "SAT ISO multi-frequency likelihood for cobaya"
+readme = "README.rst"
+license = { file = "LICENSE" }
+keywords = ["likelihood", "SAT", "ISO", "cosmology"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: BSD License",
+  "Natural Language :: English",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+requires-python = ">=3.10.0"
+dependencies = [
+  "mflike",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-cov", "camb"]
+
+
+
+[tool.setuptools.package-data]
+"*" = ["*.yaml"]
+
+[tool.setuptools.packages.find]
+exclude = ["docs", "tests"]
+
+[tool.black]
+line-length = 100
+
+[tool.isort]
+profile = "black"
+
+[tool.coverage.run]
+omit = ["sat_iso_mflike/tests/*", "sat_iso_mflike/_version.py"]
+
+[tool.coverage.report]
+exclude_lines = ["raise LoggedError", "except AttributeError"]
